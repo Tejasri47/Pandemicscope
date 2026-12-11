@@ -27,9 +27,9 @@ if 'results' not in st.session_state:
 # ============================================
 # API Configuration - Load from environment variables
 # ============================================
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "groqapi")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_API_URL = os.getenv("GROQ_API_URL", "https://api.groq.com/openai/v1/chat/completions")
-DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", "llama-3.1-70b-versatile")
+DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", "openai/gpt-oss-20b")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 def query_llm(prompt, model=DEFAULT_MODEL):
@@ -206,7 +206,7 @@ with st.sidebar:
     st.header("⚙️ Settings")
     model_choice = st.selectbox(
         "Select Model", 
-        ["llama-3.1-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"],
+        ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
         index=0
     )
     prediction_days = st.slider("Prediction Days", 7, 90, 30)
